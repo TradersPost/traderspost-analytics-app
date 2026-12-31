@@ -1,0 +1,47 @@
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 4vw, 48px) 80px;
+}
+.page h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+.pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 36px 56px;
+    align-items: start;
+}
+/* As high as the charts beside it. */
+@media (min-width: 1001px) {
+    .pair :global(.tp-month-day) {
+        min-height: 108px;
+    }
+}
+.side {
+    display: grid;
+    gap: 32px;
+}
+@media (max-width: 1000px) {
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.none {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    padding: 20vh 24px;
+    text-align: center;
+}
+.none h1,
+.none p {
+    margin: 0;
+}
+.none p {
+    color: var(--tp-muted);
+}
