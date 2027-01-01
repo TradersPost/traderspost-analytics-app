@@ -5,6 +5,7 @@ import { build, createServer, preview } from 'vite'
 import { ACCOUNTS } from './accounts.ts'
 
 const A_MINUTE = 60_000
+const BROKER = 'tradovate'
 
 const mock = await startMock({
     port: Number(process.env.MOCK_PORT ?? 8907),
@@ -18,8 +19,12 @@ if (process.argv.includes('--built')) {
 } else {
     const page = await createServer()
     await page.listen()
-    // A trade closes now and then, so that the page is seen to change by itself.
-    setInterval(() => mock.addResult('tradovate'), A_MINUTE)
+    // A trade closes now and then, so that the page is seen to change by itself. Some scenarios have no such account.
+    setInterval(() => {
+        if (mock.accounts.some(({ slug }) => slug === BROKER)) {
+            mock.addResult(BROKER)
+        }
+    }, A_MINUTE)
 }
 console.log(`
   The app runs on invented accounts and trades. Nothing in it is real.
