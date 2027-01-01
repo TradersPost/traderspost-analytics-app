@@ -1,14 +1,14 @@
-# TradersPost analytics demo
+# TradersPost Analytics
 
 **How you really trade, on one page.** What you made and when, which symbols and hours made it, and every trade behind it, over all your accounts at any broker
 [TradersPost](https://traderspost.io) supports. Built with React and the
 [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
 
-**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
+**An official TradersPost app, made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
 ![The results of 90 days: the net result, a curve, a calendar with each day, and the symbols and hours that made it. All data is invented](docs/screenshot.png)
 
-> **A demo, not trading advice.** It can only look: it asks for no permission to place, change or cancel an order.
+> **Not trading advice.** It can only look: it asks for no permission to place, change or cancel an order.
 
 ## Build your own app from it
 
@@ -19,7 +19,7 @@ your app should do, and the agent changes the code. The parts that are hard to g
 2. **Open the folder in your agent** and tell it what you want to make:
 
     ```text
-    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    Read README.md and AGENTS.md first. I want to turn this app into my own:
     a trading journal, where I write a note and a tag on each trade and see the results of each tag.
 
     Ask me what you need to know, and show me a short plan before you change anything.
@@ -36,8 +36,8 @@ your app should do, and the agent changes the code. The parts that are hard to g
 You need [Node](https://nodejs.org) 24 or newer, and no account:
 
 ```bash
-git clone https://github.com/TradersPost/traderspost-analytics-demo.git
-cd traderspost-analytics-demo
+git clone https://github.com/TradersPost/traderspost-analytics-app.git
+cd traderspost-analytics-app
 npm ci
 npm run demo
 ```
@@ -154,7 +154,7 @@ and those of the brokers are trademarks of their owners, and only show what Trad
 | `npm run check`    | Lint, types, unit tests and build                                                  |
 | `npm run test:e2e` | The browser tests. The first time, run `npx playwright install chromium` before it |
 
-For what you hold right now, see the [portfolio demo](https://github.com/TradersPost/traderspost-portfolio-demo).
+For what you hold right now, see the [Portfolio app](https://github.com/TradersPost/traderspost-portfolio-app).
 
 ## Contributing
 

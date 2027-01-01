@@ -4,7 +4,7 @@ import { API } from '../config.ts'
 
 /** The sign-in of this tab. People see the name when they allow the app. */
 export const signIn = new SignIn({
-    appName: 'TradersPost analytics demo',
+    appName: 'TradersPost Analytics',
     api: API,
 })
 

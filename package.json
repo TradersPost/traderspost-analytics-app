@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-analytics-demo",
+    "name": "traderspost-analytics-app",
     "version": "0.1.0",
     "description": "How you trade, over all your broker accounts: results, a calendar and every trade, built with the TradersPost TypeScript SDK",
     "license": "Apache-2.0",

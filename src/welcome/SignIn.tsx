@@ -6,7 +6,7 @@ export const SignIn = ({ reason }: { reason: NotSignedIn | null }) => (
         title={<>See how you&nbsp;really&nbsp;trade.</>}
         lead="What you made, day by day and trade by trade, over all your broker accounts."
         help="This app can only look. It cannot place, change or cancel an order, and never sees your password."
-        footer="A demo built with the TradersPost App Kit."
+        footer="An official TradersPost app, built with the App Kit."
         reason={reason}
         onSignIn={goToSignIn}
     />

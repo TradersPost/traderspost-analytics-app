@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-analytics-demo",
+    "name": "traderspost-analytics-app",
     "description": "How you trade: results, a calendar and every trade, in the browser",
     "client": {
         "language": "typescript",
