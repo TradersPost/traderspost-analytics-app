@@ -81,6 +81,33 @@ test('nothing is wider than a phone', async ({ page }) => {
     ).toBe(375)
 })
 
+test('trades at every hour of the day make nothing wider than the window', async ({
+    page,
+}) => {
+    await page.route('**/analytics/summary?*', async route => {
+        const response = await route.fetch()
+        const hourly = Array.from({ length: 24 }, (_, hour) => ({
+            hour,
+            net_pnl: hour % 3 === 0 ? '-120.50' : '310.25',
+        }))
+        await route.fulfill({
+            response,
+            json: { ...(await response.json()), hourly_pnl: hourly },
+        })
+    })
+    await signIn(page)
+    await expect(
+        page.getByRole('region', { name: 'By hour' }).getByRole('listitem'),
+    ).toHaveCount(24)
+    for (const width of [1154, 390]) {
+        await page.setViewportSize({ width, height: 900 })
+
+        expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBe(width)
+    }
+})
+
 test('signs out', async ({ page }) => {
     await signIn(page)
     await page.getByRole('button', { name: 'Sign out' }).click()
